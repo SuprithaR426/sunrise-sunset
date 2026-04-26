@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunrise Sunset Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🌅 Sunrise & Sunset Dashboard</h1>
+  </header>
+
+  <main>
+    <!-- CONTROLS SECTION -->
+    <section class="controls">
+      <label for="locationSelect">Choose a Location:</label>
+      <select id="locationSelect">
+        <option value="">-- Select a Location --</option>
+        <option value="41.8781,-87.6298,America/Chicago">Chicago, IL</option>
+        <option value="40.7128,-74.0060,America/New_York">New York, NY</option>
+        <option value="34.0522,-118.2437,America/Los_Angeles">Los Angeles, CA</option>
+        <option value="29.7604,-95.3698,America/Chicago">Houston, TX</option>
+        <option value="33.4484,-112.0740,America/Phoenix">Phoenix, AZ</option>
+        <option value="39.9526,-75.1652,America/New_York">Philadelphia, PA</option>
+        <option value="29.4241,-98.4936,America/Chicago">San Antonio, TX</option>
+        <option value="32.7767,-96.7970,America/Chicago">Dallas, TX</option>
+        <option value="30.3322,-81.6557,America/New_York">Jacksonville, FL</option>
+        <option value="30.2672,-97.7431,America/Chicago">Austin, TX</option>
+      </select>
+
+      <button id="getDataBtn">Get Solar Times</button>
+
+      <!-- 541 STUDENTS ONLY: Geolocation button -->
+      <button id="geoBtn">📍 Use My Location</button>
+    </section>
+
+    <!-- ERROR MESSAGE (hidden by default) -->
+    <div id="errorMsg" class="error hidden"></div>
+
+    <!-- DASHBOARD CARDS (placeholder state shown before search) -->
+    <section class="dashboard" id="dashboard">
+
+      <div class="day-card" id="todayCard">
+        <h2>Today</h2>
+        <p class="date-label" id="todayDate">--</p>
+        <div class="data-grid">
+          <div class="data-item">
+            <span class="icon">🌅</span>
+            <span class="label">Sunrise</span>
+            <span class="value" id="todaySunrise">--</span>
+          </div>
+          <div class="data-item">
+            <span class="icon">🌇</span>
+            <span class="label">Sunset</span>
+            <span class="value" id="todaySunset">--</span>
+          </div>
+          <div class="data-item">
+            <span class="icon">🌤</span>
+            <span class="label">Dawn</span>
+            <span class="value" id="todayDawn">--</span>
+          </div>
+          <div class="data-item">
+            <span class="icon">🌆</span>
+            <span class="label">Dusk</span>
+            <span class="value" id="todayDusk">--</span>
+          </div>
+          <div class="data-item">
+            <span class="icon">☀️</span>
+            <span class="label">Solar Noon</span>
+            <span class="value" id="todayNoon">--</span>
+          </div>
+          <div class="data-item">
+            <span class="icon">⏱</span>
+            <span class="label">Day Length</span>
+            <span class="value" id="todayLength">--</span>
+          </div>
+          <div class="data-item">
+            <span class="icon">🌐</span>
+            <span class="label">Time Zone</span>
+            <span class="value" id="todayTZ">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" id="tomorrowCard">
+        <h2>Tomorrow</h2>
+        <p class="date-label" id="tomorrowDate">--</p>
+        <div class="data-grid">
+          <div class="data-item">
+            <span class="icon">🌅</span>
+            <span class="label">Sunrise</span>
+            <span class="value" id="tomorrowSunrise">--</span>
+          </div>
+          <div class="data-item">
+            <span class="icon">🌇</span>
+            <span class="label">Sunset</span>
+            <span class="value" id="tomorrowSunset">--</span>
+          </div>
+          <div class="data-item">
+            <span class="icon">🌤</span>
+            <span class="label">Dawn</span>
+            <span class="value" id="tomorrowDawn">--</span>
+          </div>
+          <div class="data-item">
+            <span class="icon">🌆</span>
+            <span class="label">Dusk</span>
+            <span class="value" id="tomorrowDusk">--</span>
+          </div>
+          <div class="data-item">
+            <span class="icon">☀️</span>
+            <span class="label">Solar Noon</span>
+            <span class="value" id="tomorrowNoon">--</span>
+          </div>
+          <div class="data-item">
+            <span class="icon">⏱</span>
+            <span class="label">Day Length</span>
+            <span class="value" id="tomorrowLength">--</span>
+          </div>
+          <div class="data-item">
+            <span class="icon">🌐</span>
+            <span class="label">Time Zone</span>
+            <span class="value" id="tomorrowTZ">--</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>Solar data provided by <a href="https://sunrisesunset.io" target="_blank">SunriseSunset.io</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
